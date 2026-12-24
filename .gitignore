@@ -1,0 +1,21 @@
+# Keep personal exports and intermediate data local
+[Tt]akeout*/
+*.[zZ][iI][pP]
+*.tgz
+*.tar.gz
+*.json
+*.jsonl
+*.html
+*.csv
+*.parquet
+*.pkl
+data/
+raw/
+private/
+.env
+.env.*
+# Notebook outputs must also be reviewed before publishing
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store
