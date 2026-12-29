@@ -69,7 +69,7 @@ I'll train on earlier events, tune on a later period and reserve the most recent
 
 - [x] Export personal data and inspect record counts and dates
 - [x] Define research questions and hypotheses
-- [ ] Clean records and check coverage
+- [x] [Clean records and check coverage](notebooks/01_data_preprocessing.ipynb)
 - [ ] Validate query matching and category labels
 - [ ] Compare viewing patterns and test hypotheses
 - [ ] Evaluate next-category predictions
