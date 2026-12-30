@@ -19,7 +19,7 @@ I requested my personal YouTube history on December 24, 2026. These are counts f
 
 The remaining search records contain YouTube search results links. Repeated searches count separately. A watch record tells me that a viewing event was logged, not how long I watched.
 
-The earliest months of watch history have no corresponding search history. I'll check for further gaps and restrict matching to periods with coverage in both files. The earliest possible comparison starts on February 7, 2019.
+The two histories overlap from February 7, 2019 to December 23, 2026. The longest gap between recorded searches is 29.3 days. The export alone cannot distinguish inactivity from missing records.
 
 ## Research questions
 
@@ -43,11 +43,19 @@ The earliest months of watch history have no corresponding search history. I'll 
 
 ### Matching searches to views
 
-I'll convert timestamps to Europe/Istanbul time, remove marked ads, separate identifiable YouTube Music activity and check for duplicate records while preserving repeat views. I'll report how many records each step excludes.
+After removing marked ads and 31 other entries without a valid watch link, I had 19,261 views. Of these, 18,122 fell within the shared period. I excluded three without a full ten-minute lookback, 2,782 missing titles and one title with no usable text. This leaves **15,336 eligible views** for all three comparisons.
 
-For each eligible view, I'll look for a relevant query in the preceding five minutes. I'll compare the query with the title and available channel name. A search for a team followed by a video titled with that team's name would be a plausible match. A completely unrelated video a minute later would be a poor one.
+For each view I scored every strictly earlier query in the window. The score averages character TF-IDF cosine similarity and the fraction of distinct query words in the title. I kept the strongest match, preferring the more recent search in a tie.
 
-I'll review a sample of matches and non-matches by hand, then repeat the analysis with two- and ten-minute windows. I'll report missing information separately so that an unavailable title doesn't automatically count as evidence against a match.
+| Lookback | Views linked at a score of 0.50 or higher | Share |
+| --- | ---: | ---: |
+| 2 minutes | 2,102 | 13.71% |
+| **5 minutes** | **2,257** | **14.72%** |
+| 10 minutes | 2,379 | 15.51% |
+
+At five minutes, 11,153 views had no preceding query in the window and 1,926 had queries below the cutoff. The linked share ranges from 12.42% to 16.93% when varying the cutoff from 0.60 to 0.40. Accepting an exact normalized channel name of at least three non-space characters adds 172 links at the main cutoff (15.84% total). I keep the title rule as the primary measure.
+
+A second implementation checked the candidate lists for every window. These checks verify timing, not whether a query led to a click. Short generic queries can match by chance, while translations and paraphrases may be missed.
 
 ### Classifying content
 
@@ -70,12 +78,17 @@ I'll train on earlier events, tune on a later period and reserve the most recent
 - [x] Export personal data and inspect record counts and dates
 - [x] Define research questions and hypotheses
 - [x] [Clean records and check coverage](notebooks/01_data_preprocessing.ipynb)
-- [ ] Validate query matching and category labels
+- [x] [Match searches to views and check time windows](notebooks/02_search_watch_matching.ipynb)
+- [ ] Review ambiguous matches and validate category labels
 - [ ] Compare viewing patterns and test hypotheses
 - [ ] Evaluate next-category predictions
 - [ ] Publish the main charts, findings and limitations here
 
 I plan to use Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib and Seaborn in Jupyter notebooks. The first plots will show monthly coverage, the share of search-linked views under each time window and category differences.
+
+## Running the notebooks locally
+
+Install the packages in `requirements.txt` with Python 3.10+ and run notebook 01 with `SAVE_LOCAL = True` using the Turkish Takeout files. Run notebook 02 from the same project to read the private CSVs. Its optional `SAVE_PRIVATE` setting writes `private/events.json` once. For later joins, use `watch_row` with the same ordered watch table, since a video may appear more than once. Restore the default flags before sharing notebooks.
 
 ## Privacy and scope
 
