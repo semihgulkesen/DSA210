@@ -70,7 +70,7 @@ Of 19,261 views, 3,032 lacked a title. The rules assigned topics to **11,298 of 
 | Titled but unclassified | 4,931 |
 | Missing title | 3,032 |
 
-**Where the rules struggle.** I reserved 200 distinct videos for an AI-assisted comparison using shortened titles and channel names. Of 183 interpretable examples, 139 agreed with the rules, 40 received no label and 4 differed. This gives 76.0% agreement counting abstentions as misses, with macro F1 of 0.727 across represented reference classes. Both methods use the same text, which can inflate agreement. The sample had just one Technology example and no News examples.
+**Where the rules struggle.** For 200 reserved videos, I compared the rules with automatically generated reference labels based on shortened titles and channel names. Of 183 interpretable examples, 139 agreed with the rules, 40 received no label and 4 differed. This gives 76.0% agreement counting abstentions as misses, with macro F1 of 0.727 across represented reference classes. Both methods use the same text, which can inflate agreement. The sample had just one Technology example and no News examples.
 
 The rules left 19 of 30 Entertainment examples unclassified. Coverage also varied between search-linked views (62.07%) and views with no recent query (73.55%). Of the 15,336 views eligible for matching, **10,778** have topic labels. For H2 and H4, I'll compare results with and without channel fallback and report missing coverage by group.
 
