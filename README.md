@@ -59,7 +59,20 @@ A second implementation checked the candidate lists for every window. These chec
 
 ### Classifying content
 
-I'll use titles and channel names from my own export to classify videos into categories such as gaming, sports, music, education and entertainment. I'll manually label 200–300 videos and keep a separate evaluation sample to report accuracy, macro F1 and common classification errors. Ambiguous cases will be flagged.
+I used Turkish and English topic cues from titles and channel names. Each distinct video gets one label, while each replay remains a separate viewing event. When the title is inconclusive, a channel can supply a label if there is no conflicting evidence. I keep missing titles, ambiguous cases and other recognizable topics separate.
+
+Of 19,261 views, 3,032 lacked a title. The rules assigned topics to **11,298 of 16,229 titled views (69.62%)**. Gaming accounted for 5,186 assigned views, followed by Music (2,297) and Sports (1,394). These counts measure recorded views, not time spent watching.
+
+| Evidence | Views |
+| --- | ---: |
+| Title | 7,649 |
+| Channel fallback | 3,649 |
+| Titled but unclassified | 4,931 |
+| Missing title | 3,032 |
+
+**Where the rules struggle.** I reserved 200 distinct videos for an AI-assisted comparison using shortened titles and channel names. Of 183 interpretable examples, 139 agreed with the rules, 40 received no label and 4 differed. This gives 76.0% agreement counting abstentions as misses, with macro F1 of 0.727 across represented reference classes. Both methods use the same text, which can inflate agreement. The sample had just one Technology example and no News examples.
+
+The rules left 19 of 30 Entertainment examples unclassified. Coverage also varied between search-linked views (62.07%) and views with no recent query (73.55%). Of the 15,336 views eligible for matching, **10,778** have topic labels. For H2 and H4, I'll compare results with and without channel fallback and report missing coverage by group.
 
 ### Comparing patterns
 
@@ -79,7 +92,8 @@ I'll train on earlier events, tune on a later period and reserve the most recent
 - [x] Define research questions and hypotheses
 - [x] [Clean records and check coverage](notebooks/01_data_preprocessing.ipynb)
 - [x] [Match searches to views and check time windows](notebooks/02_search_watch_matching.ipynb)
-- [ ] Review ambiguous matches and validate category labels
+- [x] [Assign content categories and check coverage](notebooks/03_content_categorization.ipynb)
+- [ ] Review ambiguous matches and category errors before hypothesis testing
 - [ ] Compare viewing patterns and test hypotheses
 - [ ] Evaluate next-category predictions
 - [ ] Publish the main charts, findings and limitations here
@@ -88,7 +102,7 @@ I plan to use Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib and Seaborn
 
 ## Running the notebooks locally
 
-Install the packages in `requirements.txt` with Python 3.10+ and run notebook 01 with `SAVE_LOCAL = True` using the Turkish Takeout files. Run notebook 02 from the same project to read the private CSVs. Its optional `SAVE_PRIVATE` setting writes `private/events.json` once. For later joins, use `watch_row` with the same ordered watch table, since a video may appear more than once. Restore the default flags before sharing notebooks.
+Install the packages in `requirements.txt` with Python 3.10+ and run notebook 01 with `SAVE_LOCAL = True` using the Turkish Takeout files. Run notebook 02 from the same project to read the private CSVs. Set `SAVE_PRIVATE = True` in 02 to create `private/events.json` for notebook 03. Run 03 with the same watch table. Its optional `SAVE_PRIVATE` setting writes `private/topics.json`. Both exports refuse to overwrite existing files. For later joins, use `watch_row` with the same ordered watch table, since a video may appear more than once. Restore the default flags before sharing notebooks.
 
 ## Privacy and scope
 
